@@ -1,15 +1,28 @@
 import os
 import json
 import numpy as np
+from pathlib import Path
 from PIL import Image
 import onnxruntime as ort
 from torchvision import transforms
 
 # =========================
+# PROJECT ROOT (PORTABLE)
+# =========================
+# This file lives in: svampid-offline/MML/build_embeddings.py
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+TF_DIR = PROJECT_ROOT / "src" / "tensorflow"
+DATA_DIR = PROJECT_ROOT / "MML" / "swamps"
+
+MODEL_PATH = TF_DIR / "embedding_model.onnx"
+EMBEDDINGS_PATH = TF_DIR / "embeddings.json"
+
+TF_DIR.mkdir(parents=True, exist_ok=True)
+
+# =========================
 # CONFIG
 # =========================
-MODEL_PATH = "svampid-offline/src/tensorflow"
-DATA_DIR = "swamps"
 IMG_SIZE = (224, 224)
 IMAGES_PER_CLASS = 3   # 1–3 images per mushroom
 
@@ -18,7 +31,7 @@ IMAGES_PER_CLASS = 3   # 1–3 images per mushroom
 # =========================
 print("🔌 Loading ONNX model...")
 session = ort.InferenceSession(
-    MODEL_PATH,
+    MODEL_PATH.as_posix(),
     providers=["CPUExecutionProvider"]
 )
 
@@ -41,10 +54,9 @@ transform = transforms.Compose([
 # =========================
 # IMAGE → EMBEDDING
 # =========================
-def embed_image(path):
+def embed_image(path: Path):
     img = Image.open(path).convert("RGB")
     img = transform(img).unsqueeze(0).numpy()  # (1,3,224,224)
-
     emb = session.run([output_name], {input_name: img})[0][0]
     return emb  # (128,)
 
@@ -54,20 +66,17 @@ def embed_image(path):
 print("🧠 Building embeddings...")
 embeddings = {}
 
-for class_name in sorted(os.listdir(DATA_DIR)):
-    class_path = os.path.join(DATA_DIR, class_name)
-
-    if not os.path.isdir(class_path):
+for class_dir in sorted(DATA_DIR.iterdir()):
+    if not class_dir.is_dir():
         continue
 
     image_files = [
-        f for f in os.listdir(class_path)
-        if f.lower().endswith((".jpg", ".jpeg", ".png"))
+        p for p in class_dir.iterdir()
+        if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
     ]
 
     vectors = []
-    for img_name in image_files[:IMAGES_PER_CLASS]:
-        img_path = os.path.join(class_path, img_name)
+    for img_path in image_files[:IMAGES_PER_CLASS]:
         vec = embed_image(img_path)
         vectors.append(vec)
 
@@ -77,7 +86,7 @@ for class_name in sorted(os.listdir(DATA_DIR)):
     mean_vec = np.mean(vectors, axis=0)
     mean_vec = mean_vec / np.linalg.norm(mean_vec)  # L2 normalize
 
-    embeddings[class_name] = mean_vec.tolist()
+    embeddings[class_dir.name] = mean_vec.tolist()
 
 # =========================
 # SAVE (compact JSON)
@@ -85,8 +94,9 @@ for class_name in sorted(os.listdir(DATA_DIR)):
 for k in embeddings:
     embeddings[k] = [round(x, 4) for x in embeddings[k]]
 
-with open("embeddings.json", "w") as f:
+with open(EMBEDDINGS_PATH, "w") as f:
     json.dump(embeddings, f, separators=(",", ":"))
 
 print("✅ embeddings.json saved!")
+print(f"📁 Path: {EMBEDDINGS_PATH}")
 print(f"🍄 Classes embedded: {len(embeddings)}")
