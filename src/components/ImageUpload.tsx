@@ -36,7 +36,7 @@ export function ImageUpload({ onImageSelect, isLoading, className }: ImageUpload
         disabled={isLoading}
       />
       <Button
-        variant="outline"
+        variant="secondary"
         size="icon"
         className="h-14 w-14 rounded-full"
         onClick={handleClick}
