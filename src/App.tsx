@@ -8,6 +8,7 @@ import UploadPage from "./pages/UploadPage";
 import LibraryPage from "./pages/LibraryPage";
 import MushroomDetailPage from "./pages/MushroomDetailPage";
 import NotFound from "./pages/NotFound";
+import IdentifyRoute from "./pages/IdentifyPage";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/upload" element={<UploadPage />} />
+          <Route path="/identify" element={<IdentifyRoute  />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/library/:id" element={<MushroomDetailPage />} />
           <Route path="*" element={<NotFound />} />

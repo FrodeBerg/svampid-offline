@@ -35,11 +35,21 @@ export default function HomePage() {
     }
   }, []);
 
+  const handleReset = useCallback(() => {
+    if (previewUrl) {
+      revokeImagePreview(previewUrl);
+    }
+    setPreviewUrl(null);
+    setResults([]);
+    setState('idle');
+  }, [previewUrl]);
+
 
   return (
     <>
       <PageLayout className="flex flex-col">
         {/* Hero Section */}
+        
         <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
 
 
@@ -47,8 +57,7 @@ export default function HomePage() {
               
               {/* Upload */}
 
-              <ImageUpload onImageSelect={handleImageSelect} />
-     
+              <ImageUpload onImageSelect={(file) => navigate('/identify', { state: { image: file } })} />
 
               <button
                 className="
