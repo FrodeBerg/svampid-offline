@@ -1,30 +1,19 @@
 import { useNavigate } from 'react-router-dom';
-import { Upload, BookOpen, Leaf } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { PageLayout } from '@/components/PageLayout';
-import { BottomNav } from '@/components/BottomNav';
 import { Button } from '@/components/ui/button';
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { ArrowLeft, RotateCcw } from 'lucide-react';
-import { ImageUpload } from '@/components/ImageUpload';
-import { MushroomCard } from '@/components/MushroomCard';
-import { ConfidenceBadge } from '@/components/ConfidenceBadge';
-import { AnalysisLoader } from '@/components/AnalysisLoader';
-import { Disclaimer } from '@/components/Warnings';
-import { analyzeImage, createImagePreview, revokeImagePreview, AnalysisResult } from '@/services/analyzer';
+import { useState, useRef, useEffect } from 'react';
 import { Camera, CameraResultType } from '@capacitor/camera';
+import { createImagePreview } from '@/services/analyzer';
+import { ImageUpload } from '@/components/ImageUpload';
 
-
-type UploadState = 'idle' | 'analyzing' | 'results';
 export default function HomePage() {
   const navigate = useNavigate();
-  const [state, setState] = useState<UploadState>('idle');
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [results, setResults] = useState<AnalysisResult[]>([]);
-
   const videoRef = useRef<HTMLVideoElement>(null);
   const [cameraReady, setCameraReady] = useState(false);
 
-useEffect(() => {
+  // Start browser camera feed
+  useEffect(() => {
     if (!videoRef.current) return;
 
     const startCamera = async () => {
@@ -93,49 +82,43 @@ useEffect(() => {
   };
 
   return (
-    <>
-      <PageLayout className="flex flex-col">
-        {/* Hero Section */}
-        <video
+    <PageLayout className="relative flex-1 overflow-hidden">
+      {/* Fullscreen camera feed */}
+      <video
         ref={videoRef}
-          className="absolute top-0 left-0 w-full h-full object-cover"
-          muted
-          playsInline
-        />
-        <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
+        className="absolute top-0 left-0 w-full h-full object-cover"
+        muted
+        playsInline
+      />
 
+      {/* Overlay controls */}
+      <div className="absolute inset-0 flex flex-col items-center justify-end pb-12">
+        <div className="flex flex-row items-center justify-center gap-8">
+          {/* Upload button */}
+          <ImageUpload
+            onImageSelect={(file) =>
+              navigate('/identify', { state: { image: file } })
+            }
+          />
 
-          <div className="w-full flex flex-row items-center justify-center gap-8 mt-auto pb-6">
-              
-              {/* Upload */}
+          {/* Capture button */}
+          <button
+            onClick={handleTakePhoto}
+            className="h-20 w-20 rounded-full border-4 border-white bg-white shadow-lg active:scale-95 transition"
+            aria-label="Take photo"
+          />
 
-              <ImageUpload onImageSelect={(file) => navigate('/identify', { state: { image: file } })} />
-
-              <button
-                className="
-                  h-20 w-20 rounded-full
-                  border-4 border-white
-                  bg-transparent
-                  shadow-lg
-                  active:scale-95
-                  transition
-                "
-                aria-label="Take photo"
-              />
-
-              <Button
-                
-                variant="secondary"
-                size="icon"
-                className="h-14 w-14 rounded-full"
-                onClick={() => navigate('/library')}  
-              >
-                <BookOpen className="h-7 w-7" />
-              </Button>
-
-            </div>
+          {/* Library button */}
+          <Button
+            variant="secondary"
+            size="icon"
+            className="h-14 w-14 rounded-full"
+            onClick={() => navigate('/library')}
+          >
+            <BookOpen className="h-7 w-7" />
+          </Button>
         </div>
-      </PageLayout>
-    </>
+      </div>
+    </PageLayout>
   );
 }
