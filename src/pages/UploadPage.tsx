@@ -94,22 +94,6 @@ export default function UploadPage() {
         {state === 'results' && (
           <div className="animate-fade-in space-y-6">
             {/* Preview Image */}
-            {previewUrl && (
-              <div className="relative">
-                <img
-                  src={previewUrl}
-                  alt="Analyserad bild"
-                  className="w-full h-40 object-cover rounded-3xl"
-                />
-                <button
-                  onClick={handleReset}
-                  className="absolute top-3 right-3 p-2 bg-card/90 backdrop-blur rounded-xl shadow-soft hover:bg-card transition-colors touch-manipulation"
-                >
-                  <RotateCcw className="w-5 h-5" />
-                </button>
-              </div>
-            )}
-
             {/* Results Header */}
             <div>
               <h2 className="text-lg font-semibold mb-1">Möjliga matchningar</h2>
@@ -141,7 +125,7 @@ function ResultCard({ mushroom }: { mushroom: Mushroom }) {
       <img
         src={mushroom.image}
         alt={mushroom.name}
-        className="w-full h-44 rounded-2xl object-cover"
+        className="w-full h-56 rounded-2xl object-contain bg-muted/40"
       />
       <div className="mt-4 space-y-2">
         <h3 className="font-semibold text-foreground text-lg">

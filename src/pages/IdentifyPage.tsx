@@ -76,16 +76,6 @@ export default function IdentifyRoute() {
 
       {state === 'results' && (
         <div className="animate-fade-in space-y-6">
-          {previewUrl && (
-            <div className="mb-4">
-              <img
-                src={previewUrl}
-                alt="Analyserad bild"
-                className="w-full h-40 object-cover rounded-3xl"
-              />
-            </div>
-          )}
-
           <div>
             <h2 className="text-lg font-semibold mb-1">Möjliga matchningar</h2>
             <p className="text-sm text-muted-foreground">
@@ -100,7 +90,6 @@ export default function IdentifyRoute() {
           </div>
 
           <Disclaimer />
-
         </div>
       )}
     </PageLayout>
@@ -113,7 +102,7 @@ function ResultCard({ mushroom }: { mushroom: Mushroom }) {
       <img
         src={mushroom.image}
         alt={mushroom.name}
-        className="w-full h-44 rounded-2xl object-cover"
+        className="w-full h-56 rounded-2xl object-contain bg-muted/40"
       />
       <div className="mt-4 space-y-2">
         <h3 className="font-semibold text-foreground text-lg">
