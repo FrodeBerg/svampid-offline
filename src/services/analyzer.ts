@@ -9,9 +9,8 @@
  * The function signature should remain the same for seamless integration.
  */
 
-import { mushrooms, ConfidenceLevel, AnalysisResult } from '@/data/mushrooms';
-
-export type { AnalysisResult } from '@/data/mushrooms';
+import { Mushroom, mushrooms,  } from '@/data/mushrooms';
+import { findNearest, imageToTensor } from '@/tensorflow/TF';
 
 /**
  * Simulates an analysis delay to mimic ML processing time
@@ -24,7 +23,7 @@ const simulateProcessingDelay = (): Promise<void> => {
 /**
  * Randomly selects a confidence level with weighted probability
  */
-const getRandomConfidence = (): ConfidenceLevel => {
+const getRandomConfidence = () => {
   const rand = Math.random();
   if (rand < 0.3) return 'Hög';
   if (rand < 0.7) return 'Medel';
@@ -66,21 +65,19 @@ const shuffleArray = <T>(array: T[]): T[] => {
  * ```
  * 
  * @param imageFile - The uploaded image file
- * @returns Promise<AnalysisResult[]> - Array of 2-3 possible mushroom matches
+ * @returns Promise<{ mushroom: Mushroom, confidence: "Hög" | "Medel" | "Låg" }[]> - Array of 2-3 possible mushroom matches
  */
-export async function analyzeImage(imageFile: File): Promise<AnalysisResult[]> {
+export async function analyzeImage(imageFile: File): Promise<{ mushroom: Mushroom, confidence: "Hög" | "Medel" | "Låg" }[]> {
   // Simulate processing time
-  await simulateProcessingDelay();
+  // await simulateProcessingDelay();
 
-  // For demo: randomly select 2-3 mushrooms
-  const numResults = 2 + Math.floor(Math.random() * 2); // 2 or 3 results
-  const shuffled = shuffleArray(mushrooms);
-  const selected = shuffled.slice(0, numResults);
+  let tensor = imageToTensor(imageFile as unknown as HTMLImageElement);
+  let selected = findNearest(Array.from(await tensor.data()));
 
   // Create results with simulated confidence levels
   // First result typically has higher confidence
-  const results: AnalysisResult[] = selected.map((mushroom, index) => {
-    let confidence: ConfidenceLevel;
+  const results: { mushroom: Mushroom, confidence: "Hög" | "Medel" | "Låg" }[] = selected.map((mushroom, index) => {
+    let confidence: "Hög" | "Medel" | "Låg";
     if (index === 0) {
       confidence = Math.random() < 0.6 ? 'Hög' : 'Medel';
     } else {
@@ -90,7 +87,7 @@ export async function analyzeImage(imageFile: File): Promise<AnalysisResult[]> {
   });
 
   // Sort by confidence (Hög first)
-  const confidenceOrder: Record<ConfidenceLevel, number> = {
+  const confidenceOrder: Record<"Hög" | "Medel" | "Låg", number> = {
     'Hög': 0,
     'Medel': 1,
     'Låg': 2,
