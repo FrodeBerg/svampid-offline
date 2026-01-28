@@ -27,125 +27,154 @@ export interface Mushroom {
 }
 
 export const mushrooms: Mushroom[] = [
- {
-    "id": "kantarell",
-    "name": "Kantarell",
-    "latinName": "Cantharellus cibarius",
-    "image": kantarellImg,
-    "edible": true,
-    "description": "En av Sveriges mest populära matsvampar. Mild, fruktig smak med arom som påminner om aprikos.",
-    "color": "Gul till orange",
-    "capShape": "Trattformad med vågiga kanter, 3–10 cm",
-    "habitat": "Barr- och lövskog, ofta nära björk, gran och tall. Juli–oktober.",
-    "embedding": embeddings.chanterelle
+  {
+    id: "kantarell",
+    name: "Kantarell",
+    latinName: "Cantharellus cibarius",
+    image: kantarellImg,
+    edible: true,
+    description:
+      "Gul–orange och fast i köttet, ofta med en svag fruktig doft (många tycker aprikos). Hatten är oregelbunden med vågiga kanter och blir ofta lite trattformad. Undersidan har trubbiga åsar/veck (inte tunna skivor) som gafflar sig och löper ner en bit på foten. Känns seg och kompakt – smular inte lätt.",
+    color: "Gul till gulorange",
+    capShape:
+      "Oregelbunden, vågig hatt som ofta blir trattformad. Undersida: åsar/veck (gafflar sig), inte skivor.",
+    habitat:
+      "Barr- och lövskog, ofta i mossa nära gran/tall/björk. Vanlig juli–oktober.",
+    embedding: embeddings.chanterelle,
   },
   {
-    "id": "trattkantarell",
-    "name": "Trattkantarell",
-    "latinName": "Craterellus tubaeformis",
-    "image": trattkantarellImg,
-    "edible": true,
-    "description": "Mycket omtyckt matsvamp med mild smak. Vanlig sen på hösten.",
-    "color": "Brungul hatt, gul fot",
-    "capShape": "Trattformad, tunn hatt",
-    "habitat": "Fuktig barrskog, ofta i stora mängder. September–november.",
-    "embedding": embeddings.winter_chanterelle
+    id: "trattkantarell",
+    name: "Trattkantarell",
+    latinName: "Craterellus tubaeformis",
+    image: trattkantarellImg,
+    edible: true,
+    description:
+      "Liten, tunn och tydligt trattformad svamp som ofta växer i stora mängder. Hatten är brungul till gråbrun och foten är gul och ofta ihålig. Undersidan har veck/åsar (inte skivor) som fortsätter ner på foten. Känns lätt och spänstig snarare än köttig.",
+    color: "Brungrå/brungul hatt, gul fot",
+    capShape:
+      "Tydlig tratt med tunn hatt. Fot ofta gul och ihålig. Undersida: veck/åsar, inte skivor.",
+    habitat:
+      "Fuktig barrskog, mossiga sänkor och granmark; ofta i stora grupper. September–november.",
+    embedding: embeddings.winter_chanterelle,
   },
   {
-    "id": "karljohan",
-    "name": "Karljohan (Stensopp)",
-    "latinName": "Boletus edulis",
-    "image": karljohanImg,
-    "edible": true,
-    "description": "Exklusiv matsvamp med nötaktig smak. Mycket eftertraktad.",
-    "color": "Brun hatt, vit till ljusbrun fot",
-    "capShape": "Kraftig, välvd hatt",
-    "habitat": "Barr- och lövskog. Sommar till höst.",
-    "embedding": embeddings.penny_bun
+    id: "karljohan",
+    name: "Karljohan (Stensopp)",
+    latinName: "Boletus edulis",
+    image: karljohanImg,
+    edible: true,
+    description:
+      "Kraftig sopp med brun, ofta sammetslen hatt och tjock fot. Under hatten finns porer (som en svampig dyna), inte skivor — först vita/ljusa, senare mer gulgröna. Foten är ofta ljus och kan ha ett fint nätmönster nära toppen. Känns tung och fast, som en 'rejäl' svamp i handen.",
+    color: "Brun hatt, vit till ljusbrun fot",
+    capShape:
+      "Välvd, kraftig hatt. Undersida: porer (inte skivor), vita → gulare med ålder. Fot ofta med nätmönster.",
+    habitat:
+      "Barr- och lövskog sommar–höst; ofta nära gran/tall och ibland bok/ek beroende på plats.",
+    embedding: embeddings.penny_bun,
   },
   {
-    "id": "brunsopp",
-    "name": "Brunsopp",
-    "latinName": "Imleria badia",
-    "image": brunsoppImg,
-    "edible": true,
-    "description": "God matsvamp som ofta används torkad.",
-    "color": "Mörkbrun hatt",
-    "capShape": "Välvd till platt",
-    "habitat": "Barrskog, ofta vid gran. Juli–oktober.",
-    "embedding": embeddings.bay_bolete
+    id: "brunsopp",
+    name: "Brunsopp",
+    latinName: "Imleria badia",
+    image: brunsoppImg,
+    edible: true,
+    description:
+      "Mörkbrun sopp med porer under hatten (inte skivor). Hatten kan bli lite hal/glansig i fuktigt väder. Porerna är gula och kan få blåton vid tryck eller skada. Foten är oftast slät utan tydligt nätmönster. Känns relativt fast men mindre 'klossig' än karljohan.",
+    color: "Mörkbrun hatt, gulaktiga porer",
+    capShape:
+      "Välvd till plattare hatt. Undersida: porer (gula), kan blåna vid tryck. Fot oftast slät.",
+    habitat:
+      "Barrskog, särskilt vid gran; ofta juli–oktober och kan stå i små grupper.",
+    embedding: embeddings.bay_bolete,
   },
   {
-    "id": "ostronmussling",
-    "name": "Ostronmussling",
-    "latinName": "Pleurotus ostreatus",
-    "image": ostronmusslingImg,
-    "edible": true,
-    "description": "Odlad och vild matsvamp med mild smak och fast konsistens.",
-    "color": "Grå till blågrå",
-    "capShape": "Musselliknande, sidoställd fot",
-    "habitat": "Växer på döda lövträd, främst höst och vinter.",
-    "embedding": embeddings.oyster_mushroom
+    id: "ostronmussling",
+    name: "Ostronmussling",
+    latinName: "Pleurotus ostreatus",
+    image: ostronmusslingImg,
+    edible: true,
+    description:
+      "Växer nästan alltid i klasar på döda eller döende lövträd. Hatten är grå till blågrå och formad som en solfjäder/ostronskal. Skivorna är ljusa, täta och löper tydligt ner på en kort sidställd fot (eller ingen tydlig fot alls). Känns seg och fast, inte spröd.",
+    color: "Grå till blågrå",
+    capShape:
+      "Solfjäder-/musselformad hatt. Skivor täta och nedlöpande. Fot kort, sidställd eller saknas.",
+    habitat:
+      "På döda lövträd (stammar, stubbar, grenar), främst höst–vinter när det är svalt.",
+    embedding: embeddings.oyster_mushroom,
   },
   {
-    "id": "vit_flugsvamp",
-    "name": "Vit flugsvamp",
-    "latinName": "Amanita virosa",
-    "image": vitFlugsvampImg,
-    "edible": false,
-    "description": "Extremt giftig. Innehåller amatoxiner som kan orsaka död.",
-    "color": "Helt vit",
-    "capShape": "Klockformad till utbredd",
-    "habitat": "Barr- och lövskog. Sommar–höst.",
-    "embedding": embeddings.destroying_angel
+    id: "vit_flugsvamp",
+    name: "Vit flugsvamp",
+    latinName: "Amanita virosa",
+    image: vitFlugsvampImg,
+    edible: false,
+    description:
+      "Extremt giftig och kan vara dödlig. Helt vit svamp med vita skivor, ofta en ring på foten och en säck/strumpa (volva) vid fotbasen — det är ett av de viktigaste varningstecknen. Ser ofta 'ren' och oskyldig ut men är en av de farligaste svamparna i Sverige.",
+    color: "Helt vit (hatt, skivor och fot)",
+    capShape:
+      "Klockformad som ung, senare mer utbredd. Skivor vita. Fot ofta med ring och tydlig volva vid basen.",
+    habitat:
+      "Barr- och lövskog sommar–höst; kan stå ensam eller i små grupper.",
+    embedding: embeddings.destroying_angel,
   },
   {
-    "id": "rod_flugsvamp",
-    "name": "Röd flugsvamp",
-    "latinName": "Amanita muscaria",
-    "image": rodFlugsvampImg,
-    "edible": false,
-    "description": "Klassisk röd svamp med vita prickar. Giftig.",
-    "color": "Röd med vita vårtor",
-    "capShape": "Halvklotformad till platt",
-    "habitat": "Barr- och björkskog. Sensommar–höst.",
-    "embedding": embeddings.fly_agaric
-
+    id: "rod_flugsvamp",
+    name: "Röd flugsvamp",
+    latinName: "Amanita muscaria",
+    image: rodFlugsvampImg,
+    edible: false,
+    description:
+      "Giftig. Ofta röd/orange hatt med vita vårtor (prickar), men prickarna kan regna bort på äldre exemplar. Har vita skivor och ring på foten, samt ofta en knölig bas. Den tydliga kontrasten mellan röd hatt och vita detaljer är vanligtvis starkt igenkännbar.",
+    color: "Röd/orange hatt med vita vårtor, vit fot",
+    capShape:
+      "Halvklotformad som ung, senare plattare. Skivor vita. Fot med ring och ofta knölig bas.",
+    habitat:
+      "Barr- och björkskog sensommar–höst; ofta nära björk/gran/tall.",
+    embedding: embeddings.fly_agaric,
   },
   {
-    "id": "brun_flugsvamp",
-    "name": "Brun flugsvamp",
-    "latinName": "Amanita pantherina",
-    "image": brunFlugsvampImg,
-    "edible": false,
-    "description": "Mycket giftig, kan förväxlas med ätliga arter.",
-    "color": "Brun med vita prickar",
-    "capShape": "Välvd till platt",
-    "habitat": "Löv- och barrskog. Sommar–höst.",
-    "embedding": embeddings.panthercap
+    id: "brun_flugsvamp",
+    name: "Brun flugsvamp",
+    latinName: "Amanita pantherina",
+    image: brunFlugsvampImg,
+    edible: false,
+    description:
+      "Mycket giftig. Brun hatt med vita vårtor och vita skivor, ofta med ring på foten och en tydligt knölig bas/volva-zon. Den kan se 'diskret' ut i skogen och förväxlas av ovana med andra bruna svampar — därför viktig att känna igen ring + knöl vid basen.",
+    color: "Brun hatt med vita vårtor",
+    capShape:
+      "Välvd till plattare hatt. Skivor vita. Fot med ring samt tydlig knölig bas/volva-zon.",
+    habitat:
+      "Löv- och barrskog sommar–höst; ibland ensam, ibland i små grupper.",
+    embedding: embeddings.panthercap,
   },
   {
-    "id": "stenmurkla",
-    "name": "Stenmurkla",
-    "latinName": "Gyromitra esculenta",
-    "image": stenmurklaImg,
-    "edible": false,
-    "description": "Mycket giftig. Farlig även efter tillagning.",
-    "color": "Mörkbrun, hjärnlik",
-    "capShape": "Oregelbunden, veckad",
-    "habitat": "Sandig barrskog på våren.",
-    "embedding": embeddings.false_morel
+    id: "stenmurkla",
+    name: "Stenmurkla",
+    latinName: "Gyromitra esculenta",
+    image: stenmurklaImg,
+    edible: false,
+    description:
+      "Mycket giftig och kan vara farlig även efter tillagning. Hatten ser ut som en mörkbrun, oregelbunden 'hjärna' med djupa veck och bucklor. Växer ofta tidigt på våren i sandig tallskog. Känns lätt och ihålig jämfört med många andra svampar.",
+    color: "Mörkbrun till kastanjebrun, hjärnlik",
+    capShape:
+      "Oregelbunden, kraftigt veckad/”hjärnlik” hatt. Fot ljus och ofta ihålig.",
+    habitat:
+      "Sandig barrskog (ofta tallskog) på våren; gärna nära öppna sandiga partier/stigar.",
+    embedding: embeddings.false_morel,
   },
   {
-    "id": "giftkremla",
-    "name": "Giftkremla",
-    "latinName": "Russula emetica",
-    "image": giftkremlaImg,
-    "edible": false,
-    "description": "Orsakar kraftiga magbesvär.",
-    "color": "Röd hatt, vit fot",
-    "capShape": "Platt till svagt välvd",
-    "habitat": "Fuktig barrskog. Sommar–höst.",
-    "embedding": embeddings.the_sickener
-  }
+    id: "giftkremla",
+    name: "Giftkremla",
+    latinName: "Russula emetica",
+    image: giftkremlaImg,
+    edible: false,
+    description:
+      "Ger kraftiga magbesvär. Har röd hatt, vita skivor och vit fot. Känns väldigt spröd — fot och skivor kan gå av som krita när man böjer dem. Kremlor är en svår grupp att artbestämma, men kombinationen röd hatt + vit spröd svamp bör behandlas som risk om man är osäker.",
+    color: "Röd hatt, vit fot och vita skivor",
+    capShape:
+      "Platt till svagt välvd hatt. Skivor vita och spröda. Fot vit och bryts lätt.",
+    habitat:
+      "Fuktig barrskog sommar–höst; ofta i mossiga partier.",
+    embedding: embeddings.the_sickener,
+  },
 ];

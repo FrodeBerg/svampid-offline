@@ -114,27 +114,31 @@ export default function IdentifyRoute() {
 function ResultCard({ mushroom }: { mushroom: Mushroom }) {
   return (
     <div className="card-nature w-full text-left">
-      <div className="flex gap-4">
+      <div className="flex items-center gap-4">
         <img
           src={mushroom.image}
           alt={mushroom.name}
           className="w-28 h-28 rounded-2xl object-contain bg-muted/40 flex-shrink-0"
         />
-        <div className="space-y-2">
-          <h3 className="font-semibold text-foreground text-lg">
+        <div className="flex-1 flex flex-col items-center">
+          <h3 className="text-xl font-semibold text-foreground">
             {mushroom.name}
           </h3>
-          <p className="text-sm text-muted-foreground">
+          <div
+            className={`mt-1 text-xl font-semibold ${
+              mushroom.edible ? "text-emerald-600" : "text-red-600"
+            }`}
+          >
             {mushroom.edible ? "Ätlig" : "Giftig"}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {mushroom.description}
-          </p>
+          </div>
         </div>
       </div>
-      <div className="mt-4 text-sm text-muted-foreground">
-        <span className="font-medium text-foreground">Utseende:</span>{" "}
-        {mushroom.color}. Hatt: {mushroom.capShape}. Växtplats: {mushroom.habitat}
+      <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+        <p>{mushroom.description}</p>
+        <p>
+          <span className="font-medium text-foreground">Utseende:</span>{" "}
+          {mushroom.color}. Hatt: {mushroom.capShape}. Växtplats: {mushroom.habitat}
+        </p>
       </div>
     </div>
   );
