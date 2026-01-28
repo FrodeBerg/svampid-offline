@@ -103,14 +103,6 @@ export default function IdentifyRoute() {
           </div>
 
           <Disclaimer />
-
-          {/* Go Back Button */}
-          <button
-            onClick={() => navigate(-1)}
-            className="btn-secondary w-full flex items-center justify-center gap-2"
-          >
-            Gå tillbaka
-          </button>
         </div>
       )}
     </PageLayout>
