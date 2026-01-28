@@ -10,9 +10,11 @@ import { ImageUpload } from '@/components/ImageUpload';
 export default function HomePage() {
   const navigate = useNavigate();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
 
   // Start browser camera feed
   useEffect(() => {
+    if (Capacitor.isNativePlatform()) return;
     if (!videoRef.current) return;
 
     const startCamera = async () => {
@@ -36,6 +38,40 @@ export default function HomePage() {
           .getTracks()
           .forEach((track) => track.stop());
       }
+    };
+  }, []);
+
+  // Start native camera preview (Android/iOS)
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    if (!previewRef.current) return;
+
+    let stopped = false;
+
+    const startPreview = async () => {
+      try {
+        const { CameraPreview } = await import('@capacitor-community/camera-preview');
+        await CameraPreview.start({
+          parent: previewRef.current!,
+          className: 'camera-preview',
+          toBack: true,
+          position: 'rear',
+          width: window.innerWidth,
+          height: window.innerHeight,
+        });
+      } catch (err) {
+        console.error('Native camera preview failed', err);
+      }
+    };
+
+    startPreview();
+
+    return () => {
+      if (stopped) return;
+      stopped = true;
+      import('@capacitor-community/camera-preview')
+        .then(({ CameraPreview }) => CameraPreview.stop())
+        .catch(() => {});
     };
   }, []);
 
@@ -83,12 +119,20 @@ export default function HomePage() {
   return (
     <PageLayout className="relative flex-1 overflow-hidden">
       {/* Fullscreen camera feed */}
-      <video
-        ref={videoRef}
-        className="absolute top-0 left-0 w-full h-full object-cover"
-        muted
-        playsInline
-      />
+      {!Capacitor.isNativePlatform() && (
+        <video
+          ref={videoRef}
+          className="absolute top-0 left-0 w-full h-full object-cover"
+          muted
+          playsInline
+        />
+      )}
+      {Capacitor.isNativePlatform() && (
+        <div
+          ref={previewRef}
+          className="absolute top-0 left-0 w-full h-full"
+        />
+      )}
 
       {/* Overlay controls */}
       <div className="absolute inset-0 pointer-events-none">
