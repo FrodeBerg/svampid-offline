@@ -1,16 +1,21 @@
 import * as tf from '@tensorflow/tfjs-core';
 import '@tensorflow/tfjs-backend-cpu';
-import * as tflite from '@tensorflow/tfjs-tflite';
+import * as tflite from '@tensorflow/tfjs-tflite/dist/tf-tflite.fesm.js';
+import modelUrl from './embedding_model.tflite?url';
+import embeddingsUrl from './embeddings.json?url';
 
 await tf.setBackend('cpu');
 await tf.ready();
 
+// Point TFLite WASM loader to local artifacts for offline use.
+tflite.setWasmPath('/tflite-wasm/');
+
 // Load TFLite model
-const model = await tflite.loadTFLiteModel('./embedding_model.tflite');
+const model = await tflite.loadTFLiteModel(modelUrl);
 
 // Load embeddings library
-const response = await fetch('./embeddings.json');
-const libraryEmbeddings = await response.json(); // [{ name: "Amanita", embedding: [0.12, ...] }, ...]
+const response = await fetch(embeddingsUrl);
+const libraryEmbeddings = await response.json(); // Accepts array or { key: embedding } map
 
   // Convert an HTML image to tensor
 export function imageToTensor(imageElement: HTMLImageElement) {
@@ -54,8 +59,15 @@ function euclideanDistance(a: number[], b: number[]) {
 
 // Find nearest embeddings
 export function findNearest(embedding: number[]) {
-  return libraryEmbeddings
-    .map(item => ({
+  const items = Array.isArray(libraryEmbeddings)
+    ? libraryEmbeddings
+    : Object.entries(libraryEmbeddings).map(([name, emb]) => ({
+        name,
+        embedding: emb
+      }));
+
+  return items
+    .map((item: { name: string; embedding: number[] }) => ({
       name: item.name,
       distance: euclideanDistance(embedding, item.embedding)
     }))
