@@ -11,7 +11,7 @@ def run(cmd: list[str]) -> None:
 def main() -> None:
     root = Path(__file__).resolve().parent
     tflite_out = root.parent / "src" / "tensorflow" / "embedding_model.tflite"
-    onnx_in = root / "output" / "embedding_model.onnx"
+    onnx_in = root.parent / "src" / "tensorflow" / "embedding_model.onnx"
 
     if not onnx_in.exists():
         print(f"Missing ONNX model: {onnx_in}")
