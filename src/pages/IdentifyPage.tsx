@@ -59,17 +59,18 @@ export default function IdentifyRoute() {
       </div>
 
       {/* Content */}
+      {previewUrl && (
+        <div className="mb-6">
+          <img
+            src={previewUrl}
+            alt="Analyserad bild"
+            className="w-full h-48 object-cover rounded-3xl"
+          />
+        </div>
+      )}
+
       {state === 'analyzing' && (
         <div className="animate-fade-in">
-          {previewUrl && (
-            <div className="mb-6">
-              <img
-                src={previewUrl}
-                alt="Analyserad bild"
-                className="w-full h-48 object-cover rounded-3xl"
-              />
-            </div>
-          )}
           <AnalysisLoader />
         </div>
       )}
@@ -83,7 +84,7 @@ export default function IdentifyRoute() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-4">
             {results.slice(0, 2).map((result) => (
               <ResultCard key={result.mushroom.id} mushroom={result.mushroom} />
             ))}
@@ -99,12 +100,13 @@ export default function IdentifyRoute() {
 function ResultCard({ mushroom }: { mushroom: Mushroom }) {
   return (
     <div className="card-nature w-full text-left">
-      <img
-        src={mushroom.image}
-        alt={mushroom.name}
-        className="w-full h-56 rounded-2xl object-contain bg-muted/40"
-      />
-      <div className="mt-4 space-y-2">
+      <div className="flex gap-4">
+        <img
+          src={mushroom.image}
+          alt={mushroom.name}
+          className="w-28 h-28 rounded-2xl object-contain bg-muted/40 flex-shrink-0"
+        />
+        <div className="space-y-2">
         <h3 className="font-semibold text-foreground text-lg">
           {mushroom.name}
         </h3>
@@ -114,6 +116,7 @@ function ResultCard({ mushroom }: { mushroom: Mushroom }) {
         <div className="text-sm text-muted-foreground">
           <span className="font-medium text-foreground">Utseende:</span>{' '}
           {mushroom.color}. Hatt: {mushroom.capShape}. Växtplats: {mushroom.habitat}
+        </div>
         </div>
       </div>
     </div>

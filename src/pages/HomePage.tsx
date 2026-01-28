@@ -2,15 +2,14 @@ import { useNavigate } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
 import { PageLayout } from '@/components/PageLayout';
 import { Button } from '@/components/ui/button';
-import { useState, useRef, useEffect } from 'react';
-import { Camera, CameraResultType } from '@capacitor/camera';
-import { createImagePreview } from '@/services/analyzer';
+import { useRef, useEffect } from 'react';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Capacitor } from '@capacitor/core';
 import { ImageUpload } from '@/components/ImageUpload';
 
 export default function HomePage() {
   const navigate = useNavigate();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [cameraReady, setCameraReady] = useState(false);
 
   // Start browser camera feed
   useEffect(() => {
@@ -24,10 +23,8 @@ export default function HomePage() {
         });
         videoRef.current!.srcObject = stream;
         videoRef.current!.play();
-        setCameraReady(true);
       } catch (err) {
         console.error('Camera not available', err);
-        setCameraReady(false);
       }
     };
 
@@ -46,33 +43,35 @@ export default function HomePage() {
     let file: File | null = null;
 
     try {
-      // Use Capacitor Camera on mobile
-      const photo = await Camera.getPhoto({
-        quality: 90,
-        resultType: CameraResultType.Uri,
-      });
+      if (Capacitor.isNativePlatform()) {
+        // Use native camera on mobile (no file picker)
+        const photo = await Camera.getPhoto({
+          quality: 90,
+          resultType: CameraResultType.Uri,
+          source: CameraSource.Camera,
+        });
 
-      // Convert URI to File object for your analysis pipeline
-      const response = await fetch(photo.webPath!);
-      const blob = await response.blob();
-      file = new File([blob], 'capture.jpg', { type: blob.type });
-
-    } catch (err) {
-      console.warn('Capacitor camera failed, fallback to browser capture');
-      // fallback to browser capture from <video>
-      if (videoRef.current) {
-        const canvas = document.createElement('canvas');
-        canvas.width = videoRef.current.videoWidth;
-        canvas.height = videoRef.current.videoHeight;
-        const ctx = canvas.getContext('2d');
-        ctx?.drawImage(videoRef.current, 0, 0);
-        const blob = await new Promise<Blob | null>((resolve) =>
-          canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.9)
-        );
-        if (blob) {
-          file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
+        const response = await fetch(photo.webPath!);
+        const blob = await response.blob();
+        file = new File([blob], 'capture.jpg', { type: blob.type });
+      } else {
+        // Web: capture directly from the live video feed
+        if (videoRef.current) {
+          const canvas = document.createElement('canvas');
+          canvas.width = videoRef.current.videoWidth;
+          canvas.height = videoRef.current.videoHeight;
+          const ctx = canvas.getContext('2d');
+          ctx?.drawImage(videoRef.current, 0, 0);
+          const blob = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.9)
+          );
+          if (blob) {
+            file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
+          }
         }
       }
+    } catch (err) {
+      console.warn('Camera capture failed:', err);
     }
 
     if (file) {
@@ -92,7 +91,15 @@ export default function HomePage() {
       />
 
       {/* Overlay controls */}
-      <div className="absolute inset-0 flex flex-col items-center justify-end pb-12">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="flex w-full items-start justify-center pt-10 px-6">
+          <div className="bg-black/35 text-white text-sm font-medium px-4 py-2 rounded-full backdrop-blur-sm">
+            Ta en bild på svampen
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute inset-0 flex items-end justify-center pb-12">
         <div className="flex flex-row items-center justify-center gap-8">
           {/* Upload button */}
           <ImageUpload
@@ -104,7 +111,7 @@ export default function HomePage() {
           {/* Capture button */}
           <button
             onClick={handleTakePhoto}
-            className="h-20 w-20 rounded-full border-4 border-white bg-white shadow-lg active:scale-95 transition"
+            className="h-20 w-20 rounded-full border-4 border-white bg-transparent shadow-lg active:scale-95 transition"
             aria-label="Take photo"
           />
 
