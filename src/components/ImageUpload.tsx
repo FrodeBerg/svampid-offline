@@ -30,7 +30,6 @@ export function ImageUpload({ onImageSelect, isLoading, className }: ImageUpload
         ref={inputRef}
         type="file"
         accept="image/*"
-        capture="environment"
         onChange={handleChange}
         className="hidden"
         disabled={isLoading}
