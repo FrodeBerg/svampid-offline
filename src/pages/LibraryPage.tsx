@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search } from 'lucide-react';
 import { useState } from 'react';
 import { PageLayout } from '@/components/PageLayout';
-import { BottomNav } from '@/components/BottomNav';
 import { MushroomCard } from '@/components/MushroomCard';
 import { mushrooms } from '@/data/mushrooms';
 
@@ -23,7 +22,7 @@ export default function LibraryPage() {
         <div className="flex items-center gap-4 mb-6">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 -ml-2 rounded-xl hover:bg-muted transition-colors touch-manipulation"
+            className="p-2 -ml-2 rounded-full bg-muted/60 hover:bg-muted transition-colors touch-manipulation"
           >
             <ArrowLeft className="w-6 h-6" />
           </button>

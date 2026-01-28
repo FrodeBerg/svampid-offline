@@ -104,11 +104,7 @@ export default function UploadPage() {
             {/* Results List */}
             <div className="space-y-4">
               {results.map((result) => (
-                <ResultCard
-                  key={result.mushroom.id}
-                  mushroom={result.mushroom}
-                  similarity={result.similarity}
-                />
+                <ResultCard key={result.mushroom.id} mushroom={result.mushroom} />
               ))}
             </div>
 
@@ -122,7 +118,7 @@ export default function UploadPage() {
   );
 }
 
-function ResultCard({ mushroom, similarity }: { mushroom: Mushroom; similarity: number }) {
+function ResultCard({ mushroom }: { mushroom: Mushroom }) {
   return (
     <div className="card-nature w-full text-left">
       <div className="flex gap-4">
@@ -136,16 +132,16 @@ function ResultCard({ mushroom, similarity }: { mushroom: Mushroom; similarity: 
             {mushroom.name}
           </h3>
           <p className="text-sm text-muted-foreground">
-            Likhet: {similarity.toFixed(2)}
+            {mushroom.edible ? "Ätlig" : "Giftig"}
           </p>
           <p className="text-sm text-muted-foreground">
             {mushroom.description}
           </p>
-          <div className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">Utseende:</span>{' '}
-            {mushroom.color}. Hatt: {mushroom.capShape}.
-          </div>
         </div>
+      </div>
+      <div className="mt-4 text-sm text-muted-foreground">
+        <span className="font-medium text-foreground">Utseende:</span>{" "}
+        {mushroom.color}. Hatt: {mushroom.capShape}. Växtplats: {mushroom.habitat}
       </div>
     </div>
   );

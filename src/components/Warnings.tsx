@@ -1,13 +1,7 @@
 import { AlertTriangle } from 'lucide-react';
 
 export function Disclaimer() {
-  return (
-    <div className="disclaimer">
-      <p>
-        ⚠️ Detta är en offline-demo. Identifieringen är endast vägledande och bör inte användas som enda grund för att avgöra om en svamp är ätlig.
-      </p>
-    </div>
-  );
+  return null;
 }
 
 export function PoisonWarning({ warning }: { warning: string }) {
