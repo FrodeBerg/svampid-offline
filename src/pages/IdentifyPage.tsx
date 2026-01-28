@@ -87,11 +87,11 @@ export default function IdentifyRoute() {
           </div>
 
           <div className="space-y-4">
-            {results.slice(0, 10).map((result) => (
+            {results.map((result) => (
               <ResultCard
                 key={result.mushroom.id}
                 mushroom={result.mushroom}
-                probability={result.probability}
+                similarity={result.similarity}
               />
             ))}
           </div>
@@ -115,7 +115,7 @@ export default function IdentifyRoute() {
   );
 }
 
-function ResultCard({ mushroom, probability }: { mushroom: Mushroom; probability: number }) {
+function ResultCard({ mushroom, similarity }: { mushroom: Mushroom; similarity: number }) {
   return (
     <div className="card-nature w-full text-left">
       <div className="flex gap-4">
@@ -129,7 +129,7 @@ function ResultCard({ mushroom, probability }: { mushroom: Mushroom; probability
           {mushroom.name}
         </h3>
         <p className="text-sm text-muted-foreground">
-          Sannolikhet: {probability.toFixed(2)}
+          Likhet: {similarity.toFixed(2)}
         </p>
         <p className="text-sm text-muted-foreground">
           {mushroom.description}

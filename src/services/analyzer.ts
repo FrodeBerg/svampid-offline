@@ -22,7 +22,7 @@ const simulateProcessingDelay = (): Promise<void> => {
 
 export type AnalysisResult = {
   mushroom: Mushroom;
-  probability: number; // 0..1, relative to candidate set
+  similarity: number; // cosine similarity, -1..1
 };
 
 /**
@@ -63,22 +63,13 @@ export async function analyzeImage(imageFile: File): Promise<AnalysisResult[]> {
 
 function findNearestMushrooms(embedding: number[]): AnalysisResult[] {
   const query = normalizeVector(embedding);
-  const scored = mushrooms.map((mushroom) => ({
-    mushroom,
-    similarity: cosineSimilarity(query, normalizeVector(mushroom.embedding))
-  }));
-
-  const temperature = 10; // sharpen distribution
-  const scores = scored.map((item) => Math.exp(item.similarity * temperature));
-  const sum = scores.reduce((acc, v) => acc + v, 0) || 1;
-
-  return scored
-    .map((item, index) => ({
-      mushroom: item.mushroom,
-      probability: scores[index] / sum
+  return mushrooms
+    .map((mushroom) => ({
+      mushroom,
+      similarity: cosineSimilarity(query, normalizeVector(mushroom.embedding))
     }))
-    .sort((a, b) => b.probability - a.probability)
-    .slice(0, 10);
+    .sort((a, b) => b.similarity - a.similarity)
+    .slice(0, 2);
 }
 
 function normalizeVector(vec: number[]) {

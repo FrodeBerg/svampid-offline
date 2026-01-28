@@ -18,16 +18,8 @@ export function imageToTensor(imageElement: HTMLImageElement) {
     // 1. Läs in bild [H, W, 3] (int32)
     let tensor = tf.browser.fromPixels(imageElement);
 
-    // 2. Resize kortsida till 256 (bevara aspekt), sedan center-crop 224x224
-    const [h, w] = tensor.shape;
-    const scale = 256 / Math.min(h, w);
-    const newH = Math.round(h * scale);
-    const newW = Math.round(w * scale);
-    tensor = tf.image.resizeBilinear(tensor, [newH, newW]);
-
-    const offsetY = Math.floor((newH - 224) / 2);
-    const offsetX = Math.floor((newW - 224) / 2);
-    tensor = tf.slice(tensor, [offsetY, offsetX, 0], [224, 224, 3]);
+    // 2. Resize till 224x224 (samma som training)
+    tensor = tf.image.resizeBilinear(tensor, [224, 224]);
 
     // 3. Normalisera 0-1 (Dela med 255)
     tensor = tf.div(tensor, 255.0);
