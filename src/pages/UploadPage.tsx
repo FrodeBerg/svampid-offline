@@ -4,8 +4,7 @@ import { ArrowLeft, RotateCcw } from 'lucide-react';
 import { PageLayout } from '@/components/PageLayout';
 import { BottomNav } from '@/components/BottomNav';
 import { ImageUpload } from '@/components/ImageUpload';
-import { MushroomCard } from '@/components/MushroomCard';
-import { ConfidenceBadge } from '@/components/ConfidenceBadge';
+import { Mushroom } from '@/data/mushrooms';
 import { AnalysisLoader } from '@/components/AnalysisLoader';
 import { Disclaimer } from '@/components/Warnings';
 import { analyzeImage, createImagePreview, revokeImagePreview, AnalysisResult } from '@/services/analyzer';
@@ -115,34 +114,47 @@ export default function UploadPage() {
             <div>
               <h2 className="text-lg font-semibold mb-1">Möjliga matchningar</h2>
               <p className="text-sm text-muted-foreground">
-                Baserat på bildanalys hittades {results.length} möjliga svampar
+                Baserat på bildanalys hittades {Math.min(results.length, 2)} möjliga svampar
               </p>
             </div>
 
             {/* Results List */}
-            <div className="space-y-3">
-              {results.map((result) => (
-                <MushroomCard key={result.mushroom.id} mushroom={result.mushroom}>
-                  <ConfidenceBadge confidence={result.confidence} />
-                </MushroomCard>
+            <div className="grid grid-cols-2 gap-4">
+              {results.slice(0, 2).map((result) => (
+                <ResultCard key={result.mushroom.id} mushroom={result.mushroom} />
               ))}
             </div>
 
             {/* Disclaimer */}
             <Disclaimer />
-
-            {/* New Analysis Button */}
-            <button
-              onClick={handleReset}
-              className="btn-secondary w-full flex items-center justify-center gap-2"
-            >
-              <RotateCcw className="w-5 h-5" />
-              Ny analys
-            </button>
           </div>
         )}
       </PageLayout>
       <BottomNav />
     </>
+  );
+}
+
+function ResultCard({ mushroom }: { mushroom: Mushroom }) {
+  return (
+    <div className="card-nature w-full text-left">
+      <img
+        src={mushroom.image}
+        alt={mushroom.name}
+        className="w-full h-44 rounded-2xl object-cover"
+      />
+      <div className="mt-4 space-y-2">
+        <h3 className="font-semibold text-foreground text-lg">
+          {mushroom.name}
+        </h3>
+        <p className="text-sm text-muted-foreground">
+          {mushroom.description}
+        </p>
+        <div className="text-sm text-muted-foreground">
+          <span className="font-medium text-foreground">Utseende:</span>{' '}
+          {mushroom.color}. Hatt: {mushroom.capShape}.
+        </div>
+      </div>
+    </div>
   );
 }
