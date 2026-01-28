@@ -71,8 +71,10 @@ export async function analyzeImage(imageFile: File): Promise<{ mushroom: Mushroo
   // Simulate processing time
   // await simulateProcessingDelay();
 
-  let tensor = imageToTensor(imageFile as unknown as HTMLImageElement);
-  let selected = findNearest(Array.from(await tensor.data()));
+  const imageElement = await loadImageFromFile(imageFile);
+  const tensor = imageToTensor(imageElement);
+  const selected = findNearest(Array.from(await tensor.data()));
+  tensor.dispose();
 
   // Create results with simulated confidence levels
   // First result typically has higher confidence
@@ -94,6 +96,22 @@ export async function analyzeImage(imageFile: File): Promise<{ mushroom: Mushroo
   };
 
   return results.sort((a, b) => confidenceOrder[a.confidence] - confidenceOrder[b.confidence]);
+}
+
+async function loadImageFromFile(file: File): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(file);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = (err) => {
+      URL.revokeObjectURL(url);
+      reject(err);
+    };
+    img.src = url;
+  });
 }
 
 /**
