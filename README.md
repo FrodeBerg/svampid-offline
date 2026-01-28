@@ -1,73 +1,167 @@
-# Welcome to your Lovable project
+# SvampID (Offline)
 
-## Project info
+En offline-baserad svampidentifieringsapp för Android, byggd med React + Capacitor.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🍄 Om Appen
 
-## How can I edit this code?
+SvampID är en 100% offline Android-app som hjälper dig identifiera svenska svampar. Appen kräver ingen internetanslutning och fungerar helt lokalt på din enhet.
 
-There are several ways of editing your application.
+**Funktioner:**
+- Ladda upp bilder för svampidentifiering (simulerad)
+- Svampbibliotek med 5 vanliga svenska svampar
+- Tydliga varningar för giftiga svampar
+- Svenskt gränssnitt
 
-**Use Lovable**
+## 🛠 Teknisk Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- **Frontend:** React + TypeScript + Vite
+- **Styling:** Tailwind CSS + shadcn/ui
+- **Native:** Capacitor (Android)
+- **Offline:** Service Worker + lokal data
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📱 Bygga och Köra på Android
 
-**Use your preferred IDE**
+### Förutsättningar
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+1. **Node.js** (v18+) och npm installerat
+2. **Android Studio** installerat med:
+   - Android SDK (API 30+)
+   - Android Emulator konfigurerad
+3. **Java JDK 17** (krävs av Android Studio)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Steg-för-steg
 
-Follow these steps:
+#### 1. Klona och installera
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
+```bash
+# Klona projektet (eller exportera från Lovable till GitHub)
 git clone <YOUR_GIT_URL>
+cd <PROJECT_FOLDER>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+# Installera dependencies
+npm install
 ```
 
-**Edit a file directly in GitHub**
+#### 2. Bygg webbappen
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+Detta skapar `dist/` mappen med statiska filer.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+#### 3. Lägg till Android-plattform
 
-## What technologies are used for this project?
+```bash
+# Initiera Capacitor (om inte redan gjort)
+npx cap init SvampIDOffline se.embedl.svampid --web-dir dist
 
-This project is built with:
+# Lägg till Android
+npx cap add android
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+#### 4. Synka och kopiera assets
 
-## How can I deploy this project?
+```bash
+# Kopiera webbbygget till Android
+npx cap copy android
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+# Synka plugins och dependencies
+npx cap sync android
+```
 
-## Can I connect a custom domain to my Lovable project?
+#### 5. Öppna i Android Studio
 
-Yes, you can!
+```bash
+npx cap open android
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+#### 6. Kör på Emulator
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+I Android Studio:
+1. Välj en emulator (API 30+ rekommenderas)
+2. Klicka **Run** (▶️) eller tryck `Shift+F10`
+3. Vänta på att appen startar
+
+### Snabbkommando (efter första setup)
+
+```bash
+npm run build && npx cap copy android && npx cap open android
+```
+
+## 🔄 Utveckling med Hot Reload
+
+För utveckling med live-uppdateringar, ändra `capacitor.config.ts`:
+
+```typescript
+const config: CapacitorConfig = {
+  // ... existing config
+  server: {
+    url: 'http://YOUR_LOCAL_IP:8080',
+    cleartext: true,
+  },
+};
+```
+
+Kör sedan:
+```bash
+npm run dev
+npx cap run android
+```
+
+**OBS:** Ta bort `server`-konfigurationen för produktionsbyggen!
+
+## 📂 Projektstruktur
+
+```
+├── android/              # Android-projekt (genereras av Capacitor)
+├── src/
+│   ├── assets/          # Lokala svampbilder
+│   ├── components/      # React-komponenter
+│   ├── data/            # Statisk svampdata (JSON)
+│   ├── pages/           # Sidor (Home, Upload, Library, Detail)
+│   └── services/        # Analyslogik (placeholder för Embedl)
+├── capacitor.config.ts  # Capacitor-konfiguration
+└── vite.config.ts       # Vite build-konfiguration
+```
+
+## 🔌 Embedl Integration (Framtida)
+
+Analyslogiken finns i `src/services/analyzer.ts`. Funktionen `analyzeImage()` är förberedd för Embedl-integration:
+
+```typescript
+// Ersätt denna funktion med Embedl ML-inferens
+export async function analyzeImage(imageFile: File): Promise<AnalysisResult[]> {
+  // TODO: Integrera Embedl modell här
+}
+```
+
+## ✅ Offline-validering
+
+Appen fungerar helt offline:
+- ✅ Ingen nätverksåtkomst krävs
+- ✅ Alla bilder bundlade lokalt
+- ✅ Service Worker för cache
+- ✅ Fungerar i flygplansläge
+
+**Testa:** Aktivera flygplansläge på emulatorn och verifiera att appen fungerar.
+
+## 🐛 Felsökning
+
+### "SDK location not found"
+Skapa `android/local.properties`:
+```
+sdk.dir=/Users/YOUR_USER/Library/Android/sdk
+```
+
+### Bilduppladdning fungerar inte
+Kontrollera att emulatorn har bilder i galleriet. Dra och släpp en bild till emulatorn för att lägga till.
+
+### Appen startar inte
+```bash
+npx cap sync android
+```
+
+## 📄 Licens
+
+Hackathon-projekt för Embedl. Endast demo-syfte.
