@@ -10,7 +10,7 @@
  */
 
 import { Mushroom, mushrooms,  } from '@/data/mushrooms';
-import { findNearest, imageToTensor } from '@/tensorflow/TF';
+import { imageToEmbedding } from '@/tensorflow/TF';
 
 /**
  * Simulates an analysis delay to mimic ML processing time
@@ -20,26 +20,9 @@ const simulateProcessingDelay = (): Promise<void> => {
   return new Promise((resolve) => setTimeout(resolve, delay));
 };
 
-/**
- * Randomly selects a confidence level with weighted probability
- */
-const getRandomConfidence = () => {
-  const rand = Math.random();
-  if (rand < 0.3) return 'Hög';
-  if (rand < 0.7) return 'Medel';
-  return 'Låg';
-};
-
-/**
- * Shuffles an array using Fisher-Yates algorithm
- */
-const shuffleArray = <T>(array: T[]): T[] => {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
+export type AnalysisResult = {
+  mushroom: Mushroom;
+  probability: number; // 0..1, relative to candidate set
 };
 
 /**
@@ -67,35 +50,55 @@ const shuffleArray = <T>(array: T[]): T[] => {
  * @param imageFile - The uploaded image file
  * @returns Promise<{ mushroom: Mushroom, confidence: "Hög" | "Medel" | "Låg" }[]> - Array of 2-3 possible mushroom matches
  */
-export async function analyzeImage(imageFile: File): Promise<{ mushroom: Mushroom, confidence: "Hög" | "Medel" | "Låg" }[]> {
+export async function analyzeImage(imageFile: File): Promise<AnalysisResult[]> {
   // Simulate processing time
   // await simulateProcessingDelay();
 
   const imageElement = await loadImageFromFile(imageFile);
-  const tensor = imageToTensor(imageElement);
-  const selected = findNearest(Array.from(await tensor.data()));
-  tensor.dispose();
+  const embedding = await imageToEmbedding(imageElement);
+  const selected = findNearestMushrooms(embedding);
 
-  // Create results with simulated confidence levels
-  // First result typically has higher confidence
-  const results: { mushroom: Mushroom, confidence: "Hög" | "Medel" | "Låg" }[] = selected.map((mushroom, index) => {
-    let confidence: "Hög" | "Medel" | "Låg";
-    if (index === 0) {
-      confidence = Math.random() < 0.6 ? 'Hög' : 'Medel';
-    } else {
-      confidence = getRandomConfidence();
-    }
-    return { mushroom, confidence };
-  });
+  return selected;
+}
 
-  // Sort by confidence (Hög first)
-  const confidenceOrder: Record<"Hög" | "Medel" | "Låg", number> = {
-    'Hög': 0,
-    'Medel': 1,
-    'Låg': 2,
-  };
+function findNearestMushrooms(embedding: number[]): AnalysisResult[] {
+  const query = normalizeVector(embedding);
+  const scored = mushrooms.map((mushroom) => ({
+    mushroom,
+    similarity: cosineSimilarity(query, normalizeVector(mushroom.embedding))
+  }));
 
-  return results.sort((a, b) => confidenceOrder[a.confidence] - confidenceOrder[b.confidence]);
+  const temperature = 10; // sharpen distribution
+  const scores = scored.map((item) => Math.exp(item.similarity * temperature));
+  const sum = scores.reduce((acc, v) => acc + v, 0) || 1;
+
+  return scored
+    .map((item, index) => ({
+      mushroom: item.mushroom,
+      probability: scores[index] / sum
+    }))
+    .sort((a, b) => b.probability - a.probability)
+    .slice(0, 10);
+}
+
+function normalizeVector(vec: number[]) {
+  let sum = 0;
+  for (let i = 0; i < vec.length; i++) {
+    const v = vec[i];
+    if (!Number.isFinite(v)) continue;
+    sum += v * v;
+  }
+  const norm = Math.sqrt(sum) || 1;
+  return vec.map((v) => (Number.isFinite(v) ? v / norm : 0));
+}
+
+function cosineSimilarity(a: number[], b: number[]) {
+  const len = Math.min(a.length, b.length);
+  let dot = 0;
+  for (let i = 0; i < len; i++) {
+    dot += a[i] * b[i];
+  }
+  return dot;
 }
 
 async function loadImageFromFile(file: File): Promise<HTMLImageElement> {

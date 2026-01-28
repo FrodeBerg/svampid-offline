@@ -104,7 +104,11 @@ export default function UploadPage() {
             {/* Results List */}
             <div className="space-y-4">
               {results.slice(0, 2).map((result) => (
-                <ResultCard key={result.mushroom.id} mushroom={result.mushroom} />
+                <ResultCard
+                  key={result.mushroom.id}
+                  mushroom={result.mushroom}
+                  probability={result.probability}
+                />
               ))}
             </div>
 
@@ -118,7 +122,7 @@ export default function UploadPage() {
   );
 }
 
-function ResultCard({ mushroom }: { mushroom: Mushroom }) {
+function ResultCard({ mushroom, probability }: { mushroom: Mushroom; probability: number }) {
   return (
     <div className="card-nature w-full text-left">
       <div className="flex gap-4">
@@ -131,6 +135,9 @@ function ResultCard({ mushroom }: { mushroom: Mushroom }) {
           <h3 className="font-semibold text-foreground text-lg">
             {mushroom.name}
           </h3>
+          <p className="text-sm text-muted-foreground">
+            Sannolikhet: {probability.toFixed(2)}
+          </p>
           <p className="text-sm text-muted-foreground">
             {mushroom.description}
           </p>

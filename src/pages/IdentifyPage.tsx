@@ -7,7 +7,7 @@ import { AnalysisLoader } from '@/components/AnalysisLoader';
 import { Disclaimer } from '@/components/Warnings';
 import { analyzeImage, createImagePreview, revokeImagePreview, AnalysisResult } from '@/services/analyzer';
 
-type UploadState = 'analyzing' | 'results';
+type UploadState = 'analyzing' | 'results' | 'error';
 
 export default function IdentifyRoute() {
   const navigate = useNavigate();
@@ -17,6 +17,7 @@ export default function IdentifyRoute() {
   const [state, setState] = useState<UploadState>('analyzing');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [results, setResults] = useState<AnalysisResult[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   // Create preview and analyze image on mount
   useEffect(() => {
@@ -37,7 +38,8 @@ export default function IdentifyRoute() {
       })
       .catch((err) => {
         console.error('Analysis failed:', err);
-        navigate(-1); // Go back on error
+        setError('Analysen misslyckades. Försök igen.');
+        setState('error');
       });
 
     return () => {
@@ -85,19 +87,35 @@ export default function IdentifyRoute() {
           </div>
 
           <div className="space-y-4">
-            {results.slice(0, 2).map((result) => (
-              <ResultCard key={result.mushroom.id} mushroom={result.mushroom} />
+            {results.slice(0, 10).map((result) => (
+              <ResultCard
+                key={result.mushroom.id}
+                mushroom={result.mushroom}
+                probability={result.probability}
+              />
             ))}
           </div>
 
           <Disclaimer />
         </div>
       )}
+
+      {state === 'error' && (
+        <div className="animate-fade-in space-y-4">
+          <p className="text-sm text-destructive">{error}</p>
+          <button
+            onClick={() => navigate(-1)}
+            className="px-4 py-2 rounded-xl bg-muted hover:bg-muted/80 transition-colors"
+          >
+            Tillbaka
+          </button>
+        </div>
+      )}
     </PageLayout>
   );
 }
 
-function ResultCard({ mushroom }: { mushroom: Mushroom }) {
+function ResultCard({ mushroom, probability }: { mushroom: Mushroom; probability: number }) {
   return (
     <div className="card-nature w-full text-left">
       <div className="flex gap-4">
@@ -110,6 +128,9 @@ function ResultCard({ mushroom }: { mushroom: Mushroom }) {
         <h3 className="font-semibold text-foreground text-lg">
           {mushroom.name}
         </h3>
+        <p className="text-sm text-muted-foreground">
+          Sannolikhet: {probability.toFixed(2)}
+        </p>
         <p className="text-sm text-muted-foreground">
           {mushroom.description}
         </p>

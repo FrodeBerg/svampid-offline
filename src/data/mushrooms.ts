@@ -9,7 +9,7 @@ import rodFlugsvampImg from '../assets/mushrooms/rodflugsvamp.png';
 import brunFlugsvampImg from '../assets/mushrooms/brunflugsvamp.png';
 import stenmurklaImg from '../assets/mushrooms/stenmurkla.png';
 import giftkremlaImg from '../assets/mushrooms/giftkremla.png';
-import embeddings from '../../embeddings.json';
+import embeddings from '../tensorflow/embeddings.json';
 
 
 export interface Mushroom {
