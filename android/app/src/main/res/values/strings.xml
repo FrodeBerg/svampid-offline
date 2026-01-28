@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SvampIDOffline</string>
+    <string name="title_activity_main">SvampIDOffline</string>
+    <string name="package_name">se.embedl.svampid</string>
+    <string name="custom_url_scheme">se.embedl.svampid</string>
+</resources>

@@ -1,8 +1,15 @@
-import kantarellImg from '@/assets/mushrooms/kantarell.jpg';
-import karljohanssvampImg from '@/assets/mushrooms/karljohanssvamp.jpg';
-import trattkantarellImg from '@/assets/mushrooms/trattkantarell.jpg';
-import flugsvampImg from '@/assets/mushrooms/flugsvamp.jpg';
-import champinjonImg from '@/assets/mushrooms/champinjon.jpg';
+import kantarellImg from '../assets/mushrooms/kantarell.png';
+import trattkantarellImg from '../assets/mushrooms/trattkantarell.png';
+import karljohanImg from '../assets/mushrooms/karljohansvamp.png';
+import brunsoppImg from '../assets/mushrooms/brunsopp.png';
+import ostronmusslingImg from '../assets/mushrooms/ostronmussling.png';
+
+import vitFlugsvampImg from '../assets/mushrooms/vitflugsvamp.png';
+import rodFlugsvampImg from '../assets/mushrooms/rodflugsvamp.png';
+import brunFlugsvampImg from '../assets/mushrooms/brunflugsvamp.png';
+import stenmurklaImg from '../assets/mushrooms/stenmurkla.png';
+import giftkremlaImg from '../assets/mushrooms/giftkremla.png';
+
 
 export interface Mushroom {
   id: string;
@@ -24,21 +31,12 @@ export const mushrooms: Mushroom[] = [
     latinName: 'Cantharellus cibarius',
     image: kantarellImg,
     edible: true,
-    description: 'En av Sveriges mest populära matsvampar. Kantarellen har en mild, fruktig smak och aromatisk doft som påminner om aprikos.',
-    color: 'Gul till orange, ibland nästan vit',
-    capShape: 'Trattformad med vågiga kanter, 3-10 cm bred',
-    habitat: 'Växer i barr- och lövskog, ofta nära björk, gran och tall. Förekommer från juli till oktober.',
-  },
-  {
-    id: 'karljohanssvamp',
-    name: 'Karljohanssvamp',
-    latinName: 'Boletus edulis',
-    image: karljohanssvampImg,
-    edible: true,
-    description: 'En av de mest uppskattade matsvamparna i världen. Karljohanssvampen har en mild, nötaktig smak och fast konsistens.',
-    color: 'Brun hatt, vit till gulgrön rör undersida, vit till ljusbrun fot',
-    capShape: 'Halvklotformad till kuddformad, 8-25 cm bred',
-    habitat: 'Växer i barr- och lövskog, ofta under gran, tall och björk. Vanligast från augusti till oktober.',
+    description:
+      'En av Sveriges mest populära matsvampar. Mild, fruktig smak med arom som påminner om aprikos.',
+    color: 'Gul till orange',
+    capShape: 'Trattformad med vågiga kanter, 3–10 cm',
+    habitat:
+      'Barr- och lövskog, ofta nära björk, gran och tall. Juli–oktober.',
   },
   {
     id: 'trattkantarell',
@@ -46,39 +44,106 @@ export const mushrooms: Mushroom[] = [
     latinName: 'Craterellus tubaeformis',
     image: trattkantarellImg,
     edible: true,
-    description: 'En utmärkt matsvamp som ofta växer i stora mängder. Har en mild, något kryddig smak.',
-    color: 'Brungrå till gråbrun hatt, gul till orange fot',
-    capShape: 'Trattformad med tunt kött och vågiga kanter, 2-6 cm bred',
-    habitat: 'Växer i mossiga barrskogar, ofta bland blåbärsris. Förekommer från september till november.',
+    description:
+      'Mycket omtyckt matsvamp med mild smak. Vanlig sen på hösten.',
+    color: 'Brungul hatt, gul fot',
+    capShape: 'Trattformad, tunn hatt',
+    habitat: 'Fuktig barrskog, ofta i stora mängder. September–november.',
   },
   {
-    id: 'flugsvamp',
+    id: 'karljohan',
+    name: 'Karljohan (Stensopp)',
+    latinName: 'Boletus edulis',
+    image: karljohanImg,
+    edible: true,
+    description:
+      'Exklusiv matsvamp med nötaktig smak. Mycket eftertraktad.',
+    color: 'Brun hatt, vit till ljusbrun fot',
+    capShape: 'Kraftig, välvd hatt',
+    habitat: 'Barr- och lövskog. Sommar till höst.',
+  },
+  {
+    id: 'brunsopp',
+    name: 'Brunsopp',
+    latinName: 'Imleria badia',
+    image: brunsoppImg,
+    edible: true,
+    description:
+      'God matsvamp som ofta används torkad.',
+    color: 'Mörkbrun hatt',
+    capShape: 'Välvd till platt',
+    habitat: 'Barrskog, ofta vid gran. Juli–oktober.',
+  },
+  {
+    id: 'ostronmussling',
+    name: 'Ostronmussling',
+    latinName: 'Pleurotus ostreatus',
+    image: ostronmusslingImg,
+    edible: true,
+    description:
+      'Odlad och vild matsvamp med mild smak och fast konsistens.',
+    color: 'Grå till blågrå',
+    capShape: 'Musselliknande, sidoställd fot',
+    habitat: 'Växer på döda lövträd, främst höst och vinter.',
+  },
+  {
+    id: 'vit_flugsvamp',
+    name: 'Vit flugsvamp',
+    latinName: 'Amanita virosa',
+    image: vitFlugsvampImg,
+    edible: false,
+    description:
+      'Extremt giftig. Innehåller amatoxiner som kan orsaka död.',
+    color: 'Helt vit',
+    capShape: 'Klockformad till utbredd',
+    habitat: 'Barr- och lövskog. Sommar–höst.',
+  },
+  {
+    id: 'rod_flugsvamp',
     name: 'Röd flugsvamp',
     latinName: 'Amanita muscaria',
-    image: flugsvampImg,
+    image: rodFlugsvampImg,
     edible: false,
-    description: 'En ikonisk men giftig svamp. Den röda flugsvampen är lätt att känna igen men ska absolut inte ätas.',
-    color: 'Röd hatt med vita prickar, vit fot med ring och volva',
-    capShape: 'Halvklotformad till platt, 8-20 cm bred',
-    habitat: 'Växer i barr- och lövskog, ofta under björk och gran. Vanlig från augusti till november.',
-    warning: '⚠️ GIFTIG! Innehåller muskarinliknande ämnen och ibotensyra som kan orsaka förgiftning med hallucinationer, illamående och i allvarliga fall kramper. Sök alltid läkarvård vid misstänkt förtäring.',
+    description:
+      'Klassisk röd svamp med vita prickar. Giftig.',
+    color: 'Röd med vita vårtor',
+    capShape: 'Halvklotformad till platt',
+    habitat: 'Barr- och björkskog. Sensommar–höst.',
   },
   {
-    id: 'champinjon',
-    name: 'Champinjon',
-    latinName: 'Agaricus bisporus',
-    image: champinjonImg,
-    edible: true,
-    description: 'Världens mest odlade svamp. Vilda champinjoner har en mer utpräglad smak än odlade varianter.',
-    color: 'Vit till ljusbrun hatt, rosa till chokladbruna skivor',
-    capShape: 'Halvklotformad, 4-10 cm bred',
-    habitat: 'Växer på gräsmarker, betesmarker och i trädgårdar. Förekommer från juni till oktober.',
+    id: 'brun_flugsvamp',
+    name: 'Brun flugsvamp',
+    latinName: 'Amanita pantherina',
+    image: brunFlugsvampImg,
+    edible: false,
+    description:
+      'Mycket giftig, kan förväxlas med ätliga arter.',
+    color: 'Brun med vita prickar',
+    capShape: 'Välvd till platt',
+    habitat: 'Löv- och barrskog. Sommar–höst.',
+  },
+  {
+    id: 'stenmurkla',
+    name: 'Stenmurkla',
+    latinName: 'Gyromitra esculenta',
+    image: stenmurklaImg,
+    edible: false,
+    description:
+      'Mycket giftig. Farlig även efter tillagning.',
+    color: 'Mörkbrun, hjärnlik',
+    capShape: 'Oregelbunden, veckad',
+    habitat: 'Sandig barrskog på våren.',
+  },
+  {
+    id: 'giftkremla',
+    name: 'Giftkremla',
+    latinName: 'Russula emetica',
+    image: giftkremlaImg,
+    edible: false,
+    description:
+      'Orsakar kraftiga magbesvär.',
+    color: 'Röd hatt, vit fot',
+    capShape: 'Platt till svagt välvd',
+    habitat: 'Fuktig barrskog. Sommar–höst.',
   },
 ];
-
-export type ConfidenceLevel = 'Hög' | 'Medel' | 'Låg';
-
-export interface AnalysisResult {
-  mushroom: Mushroom;
-  confidence: ConfidenceLevel;
-}
