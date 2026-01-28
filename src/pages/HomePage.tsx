@@ -2,57 +2,79 @@ import { useNavigate } from 'react-router-dom';
 import { Upload, BookOpen, Leaf } from 'lucide-react';
 import { PageLayout } from '@/components/PageLayout';
 import { BottomNav } from '@/components/BottomNav';
+import { Button } from '@/components/ui/button';
+import { useState, useCallback, useEffect } from 'react';
+import { ArrowLeft, RotateCcw } from 'lucide-react';
+import { ImageUpload } from '@/components/ImageUpload';
+import { MushroomCard } from '@/components/MushroomCard';
+import { ConfidenceBadge } from '@/components/ConfidenceBadge';
+import { AnalysisLoader } from '@/components/AnalysisLoader';
+import { Disclaimer } from '@/components/Warnings';
+import { analyzeImage, createImagePreview, revokeImagePreview, AnalysisResult } from '@/services/analyzer';
 
+type UploadState = 'idle' | 'analyzing' | 'results';
 export default function HomePage() {
   const navigate = useNavigate();
+  const [state, setState] = useState<UploadState>('idle');
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [results, setResults] = useState<AnalysisResult[]>([]);
+
+  const handleImageSelect = useCallback(async (file: File) => {
+    // Create preview
+    const url = createImagePreview(file);
+    setPreviewUrl(url);
+    setState('analyzing');
+
+    try {
+      const analysisResults = await analyzeImage(file);
+      setResults(analysisResults);
+      setState('results');
+    } catch (error) {
+      console.error('Analysis failed:', error);
+      setState('idle');
+    }
+  }, []);
+
 
   return (
     <>
       <PageLayout className="flex flex-col">
         {/* Hero Section */}
         <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
-          {/* App Icon */}
-          <div className="w-24 h-24 rounded-3xl bg-primary flex items-center justify-center mb-6 shadow-lifted animate-fade-in">
-            <Leaf className="w-12 h-12 text-primary-foreground" />
-          </div>
 
-          {/* Title */}
-          <h1 className="text-3xl font-bold text-foreground mb-3 animate-fade-in">
-            SvampID
-            <span className="text-primary"> (Offline)</span>
-          </h1>
 
-          {/* Description */}
-          <p className="text-muted-foreground text-lg max-w-xs mx-auto mb-10 animate-fade-in">
-            Ladda upp en bild på en svamp och få en offline-baserad identifiering.
-          </p>
+          <div className="w-full flex flex-row items-center justify-center gap-8 mt-auto pb-6">
+              
+              {/* Upload */}
 
-          {/* Action Buttons */}
-          <div className="w-full max-w-xs space-y-4 animate-fade-in">
-            <button
-              onClick={() => navigate('/upload')}
-              className="btn-primary w-full flex items-center justify-center gap-3"
-            >
-              <Upload className="w-5 h-5" />
-              Ladda upp bild
-            </button>
+              <ImageUpload onImageSelect={handleImageSelect} />
+     
 
-            <button
-              onClick={() => navigate('/library')}
-              className="btn-secondary w-full flex items-center justify-center gap-3"
-            >
-              <BookOpen className="w-5 h-5" />
-              Svampbibliotek
-            </button>
-          </div>
-        </div>
+              <button
+                className="
+                  h-20 w-20 rounded-full
+                  border-4 border-white
+                  bg-transparent
+                  shadow-lg
+                  active:scale-95
+                  transition
+                "
+                aria-label="Take photo"
+              />
 
-        {/* Footer Info */}
-        <div className="text-center text-xs text-muted-foreground pb-4">
-          <p>Fungerar 100% offline • Ingen internetanslutning krävs</p>
+              {/* Library */}
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-14 w-14 rounded-full"
+                onClick={() => navigate('/library')}  
+              >
+                <BookOpen className="h-7 w-7" />
+              </Button>
+
+            </div>
         </div>
       </PageLayout>
-      <BottomNav />
     </>
   );
 }
