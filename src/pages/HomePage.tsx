@@ -52,12 +52,10 @@ export default function HomePage() {
       try {
         const { CameraPreview } = await import('@capacitor-community/camera-preview');
         await CameraPreview.start({
-          parent: previewRef.current!,
+          parent: previewRef.current!.id,
           className: 'camera-preview',
-          toBack: true,
+          toBack: false,
           position: 'rear',
-          width: window.innerWidth,
-          height: window.innerHeight,
         });
       } catch (err) {
         console.error('Native camera preview failed', err);
@@ -130,6 +128,7 @@ export default function HomePage() {
       {Capacitor.isNativePlatform() && (
         <div
           ref={previewRef}
+          id="camera-preview"
           className="absolute top-0 left-0 w-full h-full"
         />
       )}
