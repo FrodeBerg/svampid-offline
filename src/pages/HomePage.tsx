@@ -53,7 +53,7 @@ export default function HomePage() {
         await CameraPreview.start({
           parent: previewRef.current!.id,
           className: 'camera-preview',
-          toBack: false,
+          toBack: true,
           position: 'rear',
           enableHighResolution: true,
         });
