@@ -54,7 +54,7 @@ export default defineConfig(({ mode }: { mode: string }) => ({
         ],
       },
       workbox: {
-        maximumFileSizeToCacheInBytes: 5 * 1024 ** 2, // 5 MB or set to something else
+        maximumFileSizeToCacheInBytes: 5 * 1024 ** 2, 
         globPatterns: ["**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,woff,woff2,wasm,json,tflite}"],
         runtimeCaching: [
           {
@@ -64,7 +64,7 @@ export default defineConfig(({ mode }: { mode: string }) => ({
               cacheName: "google-fonts-cache",
               expiration: {
                 maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
+                maxAgeSeconds: 60 * 60 * 24 * 365, 
               },
               cacheableResponse: {
                 statuses: [0, 200],
