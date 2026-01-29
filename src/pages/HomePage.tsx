@@ -109,7 +109,7 @@ export default function HomePage() {
   };
 
   return (
-    <PageLayout className="relative flex-1 overflow-hidden bg-transparent">
+    <PageLayout className="relative flex-1 overflow-hidden camera-page">
       {/* Fullscreen camera feed */}
       {!Capacitor.isNativePlatform() && (
         <video
