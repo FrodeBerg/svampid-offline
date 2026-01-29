@@ -52,9 +52,9 @@ export default function HomePage() {
       try {
         const { CameraPreview } = await import('@capacitor-community/camera-preview');
         await CameraPreview.start({
-          parent: previewRef.current!,
+          parent: previewRef.current!.id,
           className: 'camera-preview',
-          toBack: true,
+          toBack: false,
           position: 'rear',
           width: window.innerWidth,
           height: window.innerHeight,
@@ -143,7 +143,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="absolute inset-0 flex items-end justify-center pb-12">
+      <div className="absolute inset-0 flex items-end justify-center pb-12 z-10 pointer-events-auto">
         <div className="flex flex-row items-center justify-center gap-8">
           {/* Upload button */}
           <ImageUpload
