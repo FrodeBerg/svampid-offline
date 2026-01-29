@@ -53,7 +53,7 @@ export default function HomePage() {
         await CameraPreview.start({
           parent: previewRef.current!.id,
           className: 'camera-preview',
-          toBack: false,
+          toBack: true,
           position: 'rear',
           enableHighResolution: true,
         });
@@ -109,7 +109,7 @@ export default function HomePage() {
   };
 
   return (
-    <PageLayout className="relative flex-1 overflow-hidden">
+    <PageLayout className="relative flex-1 overflow-hidden bg-transparent">
       {/* Fullscreen camera feed */}
       {!Capacitor.isNativePlatform() && (
         <video
@@ -128,7 +128,7 @@ export default function HomePage() {
       )}
 
       {/* Overlay controls */}
-      <div className="absolute inset-0 pointer-events-none z-10">
+      <div className="absolute inset-0 pointer-events-none z-10 bg-transparent">
         <div className="flex w-full items-start justify-center pt-10 px-6">
           <div className="bg-black/35 text-white text-sm font-medium px-4 py-2 rounded-full backdrop-blur-sm">
             Ta en bild på svampen
@@ -136,7 +136,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="absolute inset-0 flex items-end justify-center pb-12 z-10 pointer-events-auto">
+      <div className="absolute inset-0 flex items-end justify-center pb-12 z-10 pointer-events-auto bg-transparent">
         <div className="flex flex-row items-center justify-center gap-8">
           {/* Upload button */}
           <ImageUpload
