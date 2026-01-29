@@ -1,6 +1,5 @@
 import { useRef, ChangeEvent } from 'react';
-import { Upload, Camera } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Upload, } from 'lucide-react';
 import { Button } from './ui/button';
 
 interface ImageUploadProps {
@@ -21,7 +20,6 @@ export function ImageUpload({ onImageSelect, isLoading, className }: ImageUpload
     if (file) {
       onImageSelect(file);
     }
-    // Reset input so same file can be selected again
     e.target.value = '';
   };
 

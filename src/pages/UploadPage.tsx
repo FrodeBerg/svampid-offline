@@ -17,7 +17,6 @@ export default function UploadPage() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [results, setResults] = useState<AnalysisResult[]>([]);
 
-  // Cleanup preview URL on unmount
   useEffect(() => {
     return () => {
       if (previewUrl) {
@@ -27,7 +26,6 @@ export default function UploadPage() {
   }, [previewUrl]);
 
   const handleImageSelect = useCallback(async (file: File) => {
-    // Create preview
     const url = createImagePreview(file);
     setPreviewUrl(url);
     setState('analyzing');
@@ -42,19 +40,9 @@ export default function UploadPage() {
     }
   }, []);
 
-  const handleReset = useCallback(() => {
-    if (previewUrl) {
-      revokeImagePreview(previewUrl);
-    }
-    setPreviewUrl(null);
-    setResults([]);
-    setState('idle');
-  }, [previewUrl]);
-
   return (
     <>
       <PageLayout>
-        {/* Header */}
         <div className="flex items-center gap-4 mb-6">
           <button
             onClick={() => navigate(-1)}
@@ -65,7 +53,6 @@ export default function UploadPage() {
           <h1 className="text-2xl font-bold">Identifiera svamp</h1>
         </div>
 
-        {/* Content based on state */}
         {state === 'idle' && (
           <div className="animate-fade-in">
             <ImageUpload onImageSelect={handleImageSelect} />
@@ -93,22 +80,17 @@ export default function UploadPage() {
 
         {state === 'results' && (
           <div className="animate-fade-in space-y-6">
-            {/* Results Header */}
             <div>
               <h2 className="text-lg font-semibold mb-1">Möjliga matchningar</h2>
               <p className="text-sm text-muted-foreground">
                 Baserat på bildanalys hittades {Math.min(results.length, 2)} möjliga svampar
               </p>
             </div>
-
-            {/* Results List */}
             <div className="space-y-4">
               {results.map((result) => (
                 <ResultCard key={result.mushroom.id} mushroom={result.mushroom} />
               ))}
             </div>
-
-            {/* Disclaimer */}
             <Disclaimer />
           </div>
         )}

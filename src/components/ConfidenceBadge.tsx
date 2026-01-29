@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils';
-import { ConfidenceLevel } from '@/data/mushrooms';
-
+type ConfidenceLevel = 'Hög' | 'Medel' | 'Låg';
 interface ConfidenceBadgeProps {
   confidence: ConfidenceLevel;
   className?: string;

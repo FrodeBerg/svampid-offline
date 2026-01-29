@@ -16,7 +16,7 @@ export function EdibleBadge({ edible, size = 'md', className }: EdibleBadgeProps
         className
       )}
     >
-      {edible ? '✓ Ätlig' : '⚠️ Giftig'}
+      {edible ? 'Ätlig' : 'Giftig'}
     </span>
   );
 }

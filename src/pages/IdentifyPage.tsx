@@ -19,10 +19,8 @@ export default function IdentifyRoute() {
   const [results, setResults] = useState<AnalysisResult[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  // Create preview and analyze image on mount
   useEffect(() => {
     if (!imageFile) {
-      // If no image was passed, navigate back immediately
       navigate(-1);
       return;
     }
@@ -49,7 +47,6 @@ export default function IdentifyRoute() {
 
   return (
     <PageLayout>
-      {/* Header */}
       <div className="flex items-center gap-4 mb-6">
         <button
           onClick={() => navigate(-1)}
@@ -59,8 +56,6 @@ export default function IdentifyRoute() {
         </button>
         <h1 className="text-2xl font-bold">Identifiera svamp</h1>
       </div>
-
-      {/* Content */}
       {previewUrl && (
         <div className="mb-6">
           <img

@@ -34,7 +34,6 @@ export default function MushroomDetailPage() {
   return (
     <>
       <PageLayout className="!px-0 !pt-0">
-        {/* Hero Image */}
         <div className="relative">
           <img
             src={mushroom.image}
@@ -49,10 +48,7 @@ export default function MushroomDetailPage() {
             <ArrowLeft className="w-6 h-6" />
           </button>
         </div>
-
-        {/* Content */}
         <div className="px-5 -mt-8 relative z-10 animate-fade-in">
-          {/* Title Card */}
           <div className="card-nature mb-6">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -66,23 +62,17 @@ export default function MushroomDetailPage() {
               <EdibleBadge edible={mushroom.edible} />
             </div>
           </div>
-
-          {/* Warning for poisonous mushrooms */}
           {mushroom.warning && (
             <div className="mb-6">
               <PoisonWarning warning={mushroom.warning} />
             </div>
           )}
-
-          {/* Description */}
           <div className="mb-6">
             <h2 className="text-lg font-semibold mb-2">Beskrivning</h2>
             <p className="text-muted-foreground leading-relaxed">
               {mushroom.description}
             </p>
           </div>
-
-          {/* Details */}
           <div className="space-y-4 mb-8">
             <h2 className="text-lg font-semibold">Kännetecken</h2>
 
