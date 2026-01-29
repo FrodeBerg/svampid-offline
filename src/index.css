@@ -125,6 +125,12 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
 
+  @media (display-mode: standalone) {
+    body {
+      background: transparent !important;
+    }
+  }
+
   /* Custom scrollbar for mobile feel */
   ::-webkit-scrollbar {
     width: 4px;
