@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, MapPin, Palette, Circle } from 'lucide-react';
 import { PageLayout } from '@/components/PageLayout';
-import { BottomNav } from '@/components/BottomNav';
 import { EdibleBadge } from '@/components/EdibleBadge';
 import { PoisonWarning } from '@/components/Warnings';
 import { mushrooms } from '@/data/mushrooms';
@@ -28,7 +27,6 @@ export default function MushroomDetailPage() {
             <p className="text-muted-foreground">Svampen hittades inte</p>
           </div>
         </PageLayout>
-        <BottomNav />
       </>
     );
   }
@@ -116,7 +114,6 @@ export default function MushroomDetailPage() {
           </div>
         </div>
       </PageLayout>
-      <BottomNav />
     </>
   );
 }

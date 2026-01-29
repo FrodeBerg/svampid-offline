@@ -11,6 +11,16 @@ export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    document.documentElement.classList.add('native-camera');
+    document.body.classList.add('native-camera');
+    return () => {
+      document.documentElement.classList.remove('native-camera');
+      document.body.classList.remove('native-camera');
+    };
+  }, []);
+
   // Start browser camera feed
   useEffect(() => {
     if (Capacitor.isNativePlatform()) return;
@@ -136,31 +146,33 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="absolute inset-0 flex items-end justify-center pb-12 z-10 pointer-events-auto bg-transparent">
-        <div className="flex flex-row items-center justify-center gap-8">
-          {/* Upload button */}
-          <ImageUpload
-            onImageSelect={(file) =>
-              navigate('/identify', { state: { image: file } })
-            }
-          />
+      <div className="absolute bg-transparent bottom-0 left-0 right-0 z-10 pointer-events-auto">
+        <div className="mx-4 mb-5 bg-transparent rounded-3xl bg-background/90 backdrop-blur-md shadow-soft px-6 py-4">
+          <div className="flex items-center justify-between">
+            {/* Upload button */}
+            <ImageUpload
+              onImageSelect={(file) =>
+                navigate('/identify', { state: { image: file } })
+              }
+            />
 
-          {/* Capture button */}
-          <button
-            onClick={handleTakePhoto}
-            className="h-20 w-20 rounded-full border-4 border-white bg-transparent shadow-lg active:scale-95 transition"
-            aria-label="Take photo"
-          />
+            {/* Capture button */}
+            <button
+              onClick={handleTakePhoto}
+              className="h-20 w-20 rounded-full border-4 border-white bg-transparent shadow-lg active:scale-95 transition"
+              aria-label="Take photo"
+            />
 
-          {/* Library button */}
-          <Button
-            variant="secondary"
-            size="icon"
-            className="h-14 w-14 rounded-full"
-            onClick={() => navigate('/library')}
-          >
-            <BookOpen className="h-7 w-7" />
-          </Button>
+            {/* Library button */}
+            <Button
+              variant="secondary"
+              size="icon"
+              className="h-14 w-14 rounded-full"
+              onClick={() => navigate('/library')}
+            >
+              <BookOpen className="h-7 w-7" />
+            </Button>
+          </div>
         </div>
       </div>
     </PageLayout>
