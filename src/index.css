@@ -140,6 +140,13 @@
   }
 }
 
+/* Camera preview container for native (Capacitor) */
+.camera-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
 @layer components {
   /* Primary action button - large touch target */
   .btn-primary {

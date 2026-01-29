@@ -3,7 +3,6 @@ import { BookOpen } from 'lucide-react';
 import { PageLayout } from '@/components/PageLayout';
 import { Button } from '@/components/ui/button';
 import { useRef, useEffect } from 'react';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import { ImageUpload } from '@/components/ImageUpload';
 
@@ -56,8 +55,7 @@ export default function HomePage() {
           className: 'camera-preview',
           toBack: false,
           position: 'rear',
-          width: window.innerWidth,
-          height: window.innerHeight,
+          enableHighResolution: true,
         });
       } catch (err) {
         console.error('Native camera preview failed', err);
@@ -80,16 +78,10 @@ export default function HomePage() {
 
     try {
       if (Capacitor.isNativePlatform()) {
-        // Use native camera on mobile (no file picker)
-        const photo = await Camera.getPhoto({
-          quality: 90,
-          resultType: CameraResultType.Uri,
-          source: CameraSource.Camera,
-        });
-
-        const response = await fetch(photo.webPath!);
-        const blob = await response.blob();
-        file = new File([blob], 'capture.jpg', { type: blob.type });
+        const { CameraPreview } = await import('@capacitor-community/camera-preview');
+        const photo = await CameraPreview.capture({ quality: 90 });
+        const blob = await (await fetch(`data:image/jpeg;base64,${photo.value}`)).blob();
+        file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
       } else {
         // Web: capture directly from the live video feed
         if (videoRef.current) {
@@ -130,12 +122,13 @@ export default function HomePage() {
       {Capacitor.isNativePlatform() && (
         <div
           ref={previewRef}
+          id="camera-preview"
           className="absolute top-0 left-0 w-full h-full"
         />
       )}
 
       {/* Overlay controls */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none z-10">
         <div className="flex w-full items-start justify-center pt-10 px-6">
           <div className="bg-black/35 text-white text-sm font-medium px-4 py-2 rounded-full backdrop-blur-sm">
             Ta en bild på svampen
