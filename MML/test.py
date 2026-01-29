@@ -4,15 +4,10 @@ from PIL import Image
 import onnxruntime as ort
 from torchvision import transforms
 
-# =========================
-# PROJECT ROOT
-# =========================
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / "src" / "tensorflow" / "embedding_model.onnx"
 
-# =========================
-# LOAD MODEL
-# =========================
 session = ort.InferenceSession(
     MODEL_PATH.as_posix(),
     providers=["CPUExecutionProvider"]
@@ -21,9 +16,6 @@ session = ort.InferenceSession(
 input_name = session.get_inputs()[0].name
 output_name = session.get_outputs()[0].name
 
-# =========================
-# PREPROCESS
-# =========================
 transform = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.CenterCrop((224, 224)),
@@ -34,9 +26,7 @@ transform = transforms.Compose([
     ),
 ])
 
-# =========================
-# EMBEDDING
-# =========================
+
 def embed(path: Path) -> np.ndarray:
     img = Image.open(path).convert("RGB")
     x = transform(img).unsqueeze(0).numpy()
@@ -46,9 +36,6 @@ def embed(path: Path) -> np.ndarray:
 def cosine(a, b):
     return float(np.dot(a, b))
 
-# =========================
-# RUN
-# =========================
 if __name__ == "__main__":
     IMG_A = PROJECT_ROOT / "MML" / "swamps" / "chanterelle" / "1.png"
     IMG_B = PROJECT_ROOT / "MML" / "swamps" / "chanterelle" / "0.png"

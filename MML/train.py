@@ -6,26 +6,17 @@ import torch.nn.functional as F
 from torchvision import datasets, transforms, models
 from torch.utils.data import DataLoader
 
-# =========================
-# PROJECT ROOT
-# =========================
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 DATA_DIR = PROJECT_ROOT / "MML" / "swamps"
 OUTPUT_ONNX_PATH = PROJECT_ROOT / "src" / "tensorflow" / "embedding_model.onnx"
 OUTPUT_ONNX_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-# =========================
-# CONFIG
-# =========================
 IMG_SIZE = (224, 224)
 BATCH_SIZE = 8
 EPOCHS = 10
 EMBEDDING_DIM = 128
 
-# =========================
-# DEVICE
-# =========================
 device = torch.device(
     "cuda" if torch.cuda.is_available()
     else "mps" if torch.backends.mps.is_available()
@@ -33,9 +24,7 @@ device = torch.device(
 )
 print(f"🚀 Using device: {device}")
 
-# =========================
-# DATA
-# =========================
+
 transform = transforms.Compose([
     transforms.Resize(IMG_SIZE),
     transforms.CenterCrop(IMG_SIZE),
@@ -51,9 +40,6 @@ dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
 
 NUM_CLASSES = len(dataset.classes)
 
-# =========================
-# MODELS
-# =========================
 class EmbeddingModel(nn.Module):
     def __init__(self, dim):
         super().__init__()
@@ -90,9 +76,6 @@ model = Trainer(embedder, NUM_CLASSES).to(device)
 optimizer = optim.Adam(model.parameters(), lr=1e-3)
 loss_fn = nn.CrossEntropyLoss()
 
-# =========================
-# TRAIN
-# =========================
 model.train()
 for epoch in range(EPOCHS):
     total, correct, loss_sum = 0, 0, 0.0
@@ -116,9 +99,6 @@ for epoch in range(EPOCHS):
         f"Acc {100*correct/total:.2f}%"
     )
 
-# =========================
-# EXPORT ONNX
-# =========================
 embedder.eval()
 dummy = torch.randn(1, 3, 224, 224).to(device)
 
@@ -134,4 +114,4 @@ torch.onnx.export(
     external_data=False,
 )
 
-print(f"✅ ONNX saved to {OUTPUT_ONNX_PATH}")
+print(f"ONNX saved to {OUTPUT_ONNX_PATH}")

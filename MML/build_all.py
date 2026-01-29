@@ -17,7 +17,6 @@ def main() -> None:
         print(f"Missing ONNX model: {onnx_in}")
         sys.exit(1)
 
-    # 1) Compile with Embedl (requires embedl-hub installed)
     run(
         [
             "embedl-hub",
@@ -33,12 +32,10 @@ def main() -> None:
         ]
     )
 
-    # 2) Ensure model is where the app expects it
     if not tflite_out.exists():
         print(f"Expected TFLite not found: {tflite_out}")
         sys.exit(1)
 
-    # 3) Build embeddings using the TFLite model
     run([sys.executable, str(root / "build_embeddings_tflite.py")])
 
 

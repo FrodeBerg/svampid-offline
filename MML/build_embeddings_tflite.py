@@ -8,10 +8,10 @@ from PIL import Image
 
 try:
     from tflite_runtime.interpreter import Interpreter
-except Exception:  # pragma: no cover
+except Exception:  
     try:
-        from tensorflow.lite import Interpreter  # type: ignore
-    except Exception as e:  # pragma: no cover
+        from tensorflow.lite import Interpreter 
+    except Exception as e: 
         raise RuntimeError(
             "Missing TFLite runtime. Install tflite-runtime or tensorflow."
         ) from e
@@ -26,8 +26,8 @@ def preprocess(path: str, size: int = 224) -> np.ndarray:
     img = img.resize((size, size))
     arr = np.asarray(img).astype(np.float32) / 255.0
     arr = (arr - MEAN) / STD
-    arr = np.transpose(arr, (2, 0, 1))  # HWC -> CHW
-    arr = np.expand_dims(arr, axis=0)  # NCHW
+    arr = np.transpose(arr, (2, 0, 1))  
+    arr = np.expand_dims(arr, axis=0)  
     return arr
 
 
@@ -131,8 +131,8 @@ def main() -> None:
     with open(out_path, "w") as f:
         json.dump(embeddings, f, separators=(",", ":"))
 
-    print(f"✅ embeddings.json saved: {out_path}")
-    print(f"🍄 Classes embedded: {len(embeddings)}")
+    print(f"embeddings.json saved: {out_path}")
+    print(f"Classes embedded: {len(embeddings)}")
 
 
 if __name__ == "__main__":
