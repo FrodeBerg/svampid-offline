@@ -209,6 +209,10 @@
     }
   }
 
+  .camera-page {
+    background: transparent !important;
+  }
+
   /* Upload zone */
   .upload-zone {
     @apply border-2 border-dashed border-primary/40 rounded-3xl p-8;
